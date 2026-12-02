@@ -220,11 +220,30 @@
   .promises b{display:block;color:var(--ink);font-size:1rem;margin-bottom:2px;}
 
   /* TIPS */
-  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
-  .tip{border-top:3px solid var(--green);padding-top:18px;}
-  .tip .for{font-size:0.82rem;color:var(--ink-soft);margin-bottom:6px;}
-  .tip h3{font-size:1.15rem;margin-bottom:8px;}
-  .tip p{color:var(--ink-soft);font-size:0.96rem;}
+  #tips{overflow:hidden;background-image:radial-gradient(rgba(47,93,80,.13) 1.5px,transparent 1.5px);background-size:22px 22px;}
+  #tips .head .hand{display:block;font-size:1.7rem;margin-bottom:6px;transform:rotate(-2deg);transform-origin:left;}
+  .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding-top:14px;}
+  .tip{position:relative;padding:34px 24px 28px;border-radius:3px 3px 22px 3px;box-shadow:0 14px 24px -14px rgba(29,35,33,.45);transition:transform .25s ease,box-shadow .25s ease;}
+  .tip:nth-child(1){background:#fdeea6;transform:rotate(-1.8deg);}
+  .tip:nth-child(2){background:#cfe9dc;transform:rotate(1.2deg);}
+  .tip:nth-child(3){background:#fbd5c8;transform:rotate(-1deg);}
+  .tip:hover{transform:rotate(0) translateY(-6px);box-shadow:0 22px 30px -14px rgba(29,35,33,.45);}
+  .tip::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(255,255,255,.75);box-shadow:0 1px 3px rgba(0,0,0,.14);transform:rotate(-3deg);}
+  .tip .for{display:inline-block;background:#fff;border-radius:99px;padding:2px 12px;font-size:0.82rem;font-weight:700;margin-bottom:12px;}
+  .tip h3{font-size:1.3rem;margin-bottom:8px;}
+  .tip p{font-size:0.97rem;}
+  .tip-art{height:104px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;font-family:'Caveat',cursive;font-weight:700;font-size:2.1rem;line-height:1;}
+  .tip-art .card{width:54px;height:76px;background:#fff;border-radius:7px;display:grid;place-items:center;font-family:'Source Serif 4',serif;font-size:1.7rem;color:var(--red);box-shadow:0 3px 7px rgba(0,0,0,.18);transform:rotate(-7deg);transition:transform .25s ease;}
+  .tip-art .card+i+.card{color:var(--ink);transform:rotate(6deg);}
+  .tip:hover .card{transform:rotate(5deg) translateY(-5px);}
+  .tip:hover .card+i+.card{transform:rotate(-5deg) translateY(-5px);}
+  .tip-art i{font-style:normal;}
+  .tip-art .dots{width:var(--w);height:var(--h);background:radial-gradient(circle,var(--green) 6px,transparent 6.8px);background-size:20px 20px;}
+  .tip-art .sheet{width:92px;white-space:nowrap;height:92px;background:#fff;border-radius:4px;padding:12px 10px;transform:rotate(4deg);box-shadow:0 3px 7px rgba(0,0,0,.18);font-size:1.15rem;line-height:1.25;color:var(--green);}
+  .tip-art .sheet b{color:var(--red);}
+  .tip-try{margin-top:14px;padding-top:12px;border-top:2px dashed rgba(29,35,33,.2);font-family:'Caveat',cursive;font-weight:700;line-height:1.15;color:#24408e;}
+  .tip p.tip-try{font-size:1.45rem;}
+  @media (prefers-reduced-motion:reduce){.tip,.tip-art .card{transition:none;}}
   .stamp{font-size:0.88rem;color:var(--ink-soft);margin-top:30px;}
 
   /* AREA */
@@ -437,24 +456,31 @@
 <section class="alt" id="tips">
   <div class="wrap">
     <div class="head">
+      <span class="hand">stick these on the fridge!</span>
       <h2>Notes for parents: easy math practice at home</h2>
       <p>Small, regular practice beats long homework fights. Here are a few things that work well with the students I see.</p>
     </div>
     <div class="tips">
       <article class="tip">
+        <div class="tip-art" aria-hidden="true"><span class="card">7</span><i>+</i><span class="card">3</span><i>= 10!</i></div>
         <div class="for">Grades 1–4</div>
         <h3>Play "make 10" with a deck of cards</h3>
         <p>Remove the face cards, flip two at a time and look for pairs that add to 10. Five minutes a day builds addition facts faster than worksheets, and kids actually ask to play.</p>
+        <p class="tip-try">Try it tonight: what goes with 6?</p>
       </article>
       <article class="tip">
+        <div class="tip-art" aria-hidden="true"><span class="dots" style="--w:80px;--h:60px"></span><i>=</i><span class="dots" style="--w:60px;--h:80px"></span></div>
         <div class="for">Grades 3–6</div>
         <h3>Learn times tables in families</h3>
         <p>Start with 2s, 5s and 10s, then the 9s trick. Once a child knows 3 × 4, point out that they also know 4 × 3. That cuts the table to learn almost in half.</p>
+        <p class="tip-try">Ask them: if 6 × 7 = 42, what is 7&nbsp;×&nbsp;6?</p>
       </article>
       <article class="tip">
+        <div class="tip-art" aria-hidden="true"><span class="sheet">1. ✓<br>2. <b>✗</b> redo<br>3. ✓</span><i>→ got it!</i></div>
         <div class="for">Grade 12</div>
         <h3>Start provincial test prep early</h3>
         <p>For the January provincial test, start reviewing over winter break, not the week before. Old unit tests are the best practice material. Redo the questions that were marked wrong.</p>
+        <p class="tip-try">Start with one old test. Just one!</p>
       </article>
     </div>
     <p class="stamp">Posted November 2026 · More tips added through the school year.</p>
